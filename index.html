@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Navidad</title>
+    <style>
+        :root {
+            --tree-scale: 1.2vmin; 
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #0e2a3a, #020b13);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            padding: 20px;
+        }
+
+        .title {
+            font-size: clamp(1.8rem, 8vw, 3.5rem);
+            margin-bottom: 4vh;
+            text-align: center;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            z-index: 10;
+        }
+
+        /* Árbol */
+        .tree {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 5;
+            margin-top: 40px;
+        }
+
+        /* Estrella */
+        .star {
+            position: absolute;
+            top: calc(-10 * var(--tree-scale));
+            font-size: calc(9 * var(--tree-scale));
+            color: #ffd700;
+            text-shadow: 0 0 20px #fff, 0 0 40px #ffd700;
+            z-index: 20;
+            animation: star-glow 2s infinite alternate;
+        }
+
+        @keyframes star-glow {
+            from { transform: scale(1); opacity: 0.9; }
+            to { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Capas del pino */
+        .layer {
+            width: 0;
+            height: 0;
+            position: relative;
+            border-left: calc(10 * var(--tree-scale)) solid transparent;
+            border-right: calc(10 * var(--tree-scale)) solid transparent;
+        }
+
+        .layer1 { border-bottom: calc(12 * var(--tree-scale)) solid #138f3e; z-index: 3; }
+        .layer2 { 
+            margin-top: calc(-5 * var(--tree-scale));
+            border-left: calc(14 * var(--tree-scale)) solid transparent;
+            border-right: calc(14 * var(--tree-scale)) solid transparent;
+            border-bottom: calc(16 * var(--tree-scale)) solid #0f7d36;
+            z-index: 2; 
+        }
+        .layer3 { 
+            margin-top: calc(-6 * var(--tree-scale));
+            border-left: calc(18 * var(--tree-scale)) solid transparent;
+            border-right: calc(18 * var(--tree-scale)) solid transparent;
+            border-bottom: calc(20 * var(--tree-scale)) solid #0b6a2e;
+            z-index: 1; 
+        }
+
+        /* Esferas */
+        .ornament { 
+            position: absolute; 
+            border-radius: 50%; 
+            z-index: 4; 
+            width: calc(1.8 * var(--tree-scale)); 
+            height: calc(1.8 * var(--tree-scale)); 
+            box-shadow: inset -2px -2px 5px rgba(0,0,0,0.4); 
+        }
+
+        .trunk {
+            width: calc(6 * var(--tree-scale));
+            height: calc(8 * var(--tree-scale));
+            background: linear-gradient(to right, #5d341a, #7a4625, #5d341a);
+            border-radius: 2px;
+        }
+
+        /* Regalos */
+        .gifts {
+            display: flex;
+            justify-content: center;
+            gap: calc(4 * var(--tree-scale));
+            margin-top: calc(2 * var(--tree-scale));
+        }
+
+        .gift {
+            width: calc(6 * var(--tree-scale));
+            height: calc(5.5 * var(--tree-scale));
+            position: relative;
+            border-radius: 3px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .gift::before { content: ""; position: absolute; width: 20%; height: 100%; left: 40%; z-index: 1; }
+        .gift::after { content: ""; position: absolute; width: 100%; height: 20%; top: 40%; z-index: 1; }
+
+        .bow {
+            position: absolute;
+            top: -15%; left: 50%; transform: translateX(-50%);
+            width: 50%; height: 25%; z-index: 2;
+            display: flex; justify-content: center;
+        }
+        .bow::before, .bow::after { content: ""; width: 50%; height: 100%; border-radius: 50% 50% 0 0; }
+        .bow::before { transform: rotate(-35deg); margin-right: -2px; }
+        .bow::after { transform: rotate(35deg); margin-left: -2px; }
+
+        .red   { background: linear-gradient(135deg, #d62828, #941b1b); }
+        .red .bow::before, .red .bow::after, .red::before, .red::after { background: #ffd700; }
+
+        .green { background: linear-gradient(135deg, #2a9d8f, #1a635a); }
+        .green .bow::before, .green .bow::after, .green::before, .green::after { background: #f1faee; }
+
+        .blue  { background: linear-gradient(135deg, #0077b6, #004d74); }
+        .blue .bow::before, .blue .bow::after, .blue::before, .blue::after { background: #caf0f8; }
+
+        .music-controls {
+            margin-top: 35px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .music-controls:hover { opacity: 1; }
+
+        .snow { position: absolute; top: -10px; background: white; border-radius: 50%; animation: fall linear infinite; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh); } }
+    </style>
+</head>
+<body>
+
+<h1 class="title"> ⭐ FELIZ NAVIDAD ⭐ </h1>
+
+<div id="snow-container"></div>
+
+<div class="tree">
+    <div class="star">★</div>
+    <div class="layer layer1"></div> 
+    <div class="layer layer2"></div>
+    <div class="layer layer3"></div>
+    <div class="trunk"></div>
+
+    <div class="gifts">
+        <div class="gift red"><div class="bow"></div></div>
+        <div class="gift green"><div class="bow"></div></div>
+        <div class="gift blue"><div class="bow"></div></div>
+    </div>
+</div>
+
+<div class="music-controls">
+    <audio id="navidadAudio" autoplay loop controls>
+        <source src="navidad.mp3" type="audio/mpeg">
+    </audio>
+</div>
+
+<script>
+    const layers = document.querySelectorAll(".layer");
+    const snowContainer = document.getElementById("snow-container");
+    const ballColors = ["#f94144", "#f9c74f", "#90be6d", "#43aa8b", "#577590", "#ffffff"];
+
+    layers.forEach((layer, i) => {
+        if (i === 0) return; 
+
+        const density = (i + 1) * 7; 
+        for(let j = 0; j < density; j++) {
+            const ball = document.createElement("div");
+            ball.classList.add("ornament");
+            
+            // Margen lateral para que no se salgan del pino
+            ball.style.left = (Math.random() * 70 - 35) + "%";
+            ball.style.top = (Math.random() * 80 + 5) + "%";
+            ball.style.background = ballColors[Math.floor(Math.random() * ballColors.length)];
+            
+            layer.appendChild(ball);
+        }
+    });
+
+    function createSnow() {
+        for (let i = 0; i < 70; i++) {
+            const snow = document.createElement("div");
+            snow.classList.add("snow");
+            const size = Math.random() * 4 + 2;
+            snow.style.width = size + "px";
+            snow.style.height = size + "px";
+            snow.style.left = Math.random() * 100 + "vw";
+            snow.style.animationDuration = (Math.random() * 4 + 4) + "s";
+            snow.style.animationDelay = (Math.random() * 5) + "s";
+            snow.style.opacity = Math.random() * 0.7 + 0.3;
+            snowContainer.appendChild(snow);
+        }
+    }
+    createSnow();
+
+    document.addEventListener('click', () => {
+        const audio = document.getElementById('navidadAudio');
+        if (audio.paused) {
+            audio.play().catch(e => {});
+        }
+    }, { once: true });
+</script>
+
+</body>
+</html>
